@@ -10,8 +10,11 @@ import {
   Sparkles,
 } from "lucide-react";
 
+import { Navbar } from "@/components/layout/navbar";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import { RotatingText } from "@/components/animations/rotating-text";
+import { profile } from "@/data/profile";
 
 const features = [
   {
@@ -38,9 +41,15 @@ const features = [
 
 export default function Home() {
   return (
-    <main className="ambient-glow min-h-screen">
-      <section className="section-container section-spacing">
+    <main
+      id="home"
+      className="ambient-glow min-h-screen pt-24"
+    >
+      {/* Premium Navigation Bar */}
+      <Navbar />
 
+      {/* Design System Preview */}
+      <section className="section-container section-spacing">
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
@@ -52,9 +61,10 @@ export default function Home() {
 
           <h1 className="text-5xl font-bold tracking-tight md:text-7xl">
             Hey, I&apos;m Dehemi.
-            <span className="gradient-text mt-2 block">
-              Beyond limits.
-            </span>
+
+            <div className="mt-2 text-3xl sm:text-4xl lg:text-5xl">
+  <RotatingText words={profile.roles} />
+</div>
           </h1>
 
           <p className="mt-6 max-w-xl text-base leading-relaxed text-muted md:text-lg">
@@ -87,6 +97,7 @@ export default function Home() {
           </div>
         </motion.div>
 
+        {/* Feature Cards */}
         <div
           id="features"
           className="mt-16 grid grid-cols-1 gap-5 sm:grid-cols-2"
@@ -119,6 +130,7 @@ export default function Home() {
           ))}
         </div>
 
+        {/* Brand Colour Palette */}
         <div
           id="palette"
           className="glass-panel mt-12 p-6"
