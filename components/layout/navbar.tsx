@@ -3,7 +3,7 @@
 
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
-import { ArrowUpRight, Menu, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { profile, navigation } from "@/data/profile";
 
 export function Navbar() {
@@ -80,20 +80,6 @@ export function Navbar() {
             </a>
           ))}
         </div>
-
-        <a
-          href="#contact"
-          className="
-            hidden items-center gap-2
-            rounded-xl bg-primary px-5 py-3
-            text-sm font-medium text-white
-            transition-all hover:brightness-125
-            md:inline-flex
-          "
-        >
-          Let&apos;s Talk
-          <ArrowUpRight size={16} />
-        </a>
 
         <button
           type="button"

@@ -1,6 +1,6 @@
 
 export const profile = {
-  name: "Dehemi",
+  name: "Dehemi Wijesuriya",
   brand: "dehemi.",
   tagline: "Beyond limits.",
   headline: "Where technology meets creativity.",
@@ -18,13 +18,13 @@ export const profile = {
   location: "Sri Lanka",
   availability: "Open to opportunities",
 
-  portrait: "/images/profile.webp",
+  portrait: "/images/profile.jpeg",
   resume: "/documents/cv.pdf",
 
   social: {
-    github: "https://github.com/dehemioff21",
-    linkedin: "",
-    email: "",
+    github: "https://github.com/dehemi21nova",
+    linkedin: "https://www.linkedin.com/in/dehemiwijesuriya",
+    email: "dehemi.wijesuriya@gmail.com",
   },
 };
 
