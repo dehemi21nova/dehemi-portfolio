@@ -1,23 +1,37 @@
+import type { ComponentPropsWithoutRef, ElementType } from "react";
+import { clsx } from "clsx";
 
-import type { ComponentProps } from "react";
-import { cn } from "@/lib/utils";
+export type CardVariant = "default" | "interactive" | "raised" | "flat";
 
-type CardProps = ComponentProps<"div">;
+export function cardClassName(
+  variant: CardVariant = "default",
+  className?: string,
+) {
+  return clsx(
+    "ui-card",
+    variant !== "default" && `ui-card--${variant}`,
+    className,
+  );
+}
 
-export function Card({
-  children,
+type CardProps<T extends ElementType = "div"> = {
+  as?: T;
+  variant?: CardVariant;
+  className?: string;
+} & Omit<ComponentPropsWithoutRef<T>, "as" | "className">;
+
+export function Card<T extends ElementType = "div">({
+  as,
+  variant = "default",
   className,
   ...props
-}: CardProps) {
+}: CardProps<T>) {
+  const Component = as ?? "div";
+
   return (
-    <div
-      className={cn(
-        "premium-card p-6 md:p-8",
-        className
-      )}
+    <Component
+      className={cardClassName(variant, className)}
       {...props}
-    >
-      {children}
-    </div>
+    />
   );
 }

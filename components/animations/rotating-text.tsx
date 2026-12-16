@@ -7,6 +7,7 @@ import {
   motion,
   useReducedMotion,
 } from "motion/react";
+import { motionTiming } from "@/components/ui/motion";
 
 interface RotatingTextProps {
   words: readonly string[];
@@ -47,8 +48,8 @@ export function RotatingText({
           key={currentWord}
           aria-hidden="true"
           initial={{
-            opacity: reduceMotion ? 1 : 0,
-            y: reduceMotion ? 0 : 18,
+            opacity: 0,
+            y: 18,
           }}
           animate={{
             opacity: 1,
@@ -56,10 +57,10 @@ export function RotatingText({
           }}
           exit={{
             opacity: 0,
-            y: reduceMotion ? 0 : -18,
+            y: -18,
           }}
           transition={{
-            duration: reduceMotion ? 0 : 0.35,
+            duration: reduceMotion ? 0 : motionTiming.standard,
           }}
           className="gradient-text block"
         >

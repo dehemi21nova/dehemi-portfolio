@@ -16,7 +16,7 @@ export const profile = {
   ],
 
   location: "Sri Lanka",
-  availability: "Open to opportunities",
+  phone: "+94 70 360 4098",
 
   portrait: "/images/profile.jpeg",
   resume: "/documents/cv.pdf",
@@ -24,7 +24,7 @@ export const profile = {
   social: {
     github: "https://github.com/dehemi21nova",
     linkedin: "https://www.linkedin.com/in/dehemiwijesuriya",
-    email: "dehemi.wijesuriya@gmail.com",
+    email: "hello.dehemiwijesuriya@gmail.com",
   },
 };
 
@@ -32,6 +32,7 @@ export const navigation = [
   { label: "Home", href: "#home" },
   { label: "About", href: "#about" },
   { label: "Skills", href: "#skills" },
-  { label: "Work", href: "#projects" },
+  { label: "Portfolio", href: "#projects" },
+  { label: "Blogs", href: "#blog" },
   { label: "Contact", href: "#contact" },
 ];

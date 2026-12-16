@@ -9,8 +9,6 @@ import EducationSection from "@/components/sections/education";
 import VolunteeringSection from "@/components/sections/volunteering";
 import SkillsSection from "@/components/sections/skills";
 import ProjectsSection from "@/components/sections/projects";
-import CertificationsSection from "@/components/sections/certifications";
-import ResearchSection from "@/components/sections/research";
 import BlogSection from "@/components/sections/blog";
 import ContactSection from "@/components/sections/contact";
 
@@ -33,10 +31,6 @@ export default function Home() {
         <SkillsSection />
 
         <ProjectsSection />
-
-        <CertificationsSection />
-
-        <ResearchSection />
 
         <BlogSection />
 

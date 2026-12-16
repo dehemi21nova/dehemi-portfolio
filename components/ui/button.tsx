@@ -1,43 +1,40 @@
-
 import type { ComponentProps } from "react";
-import { cn } from "@/lib/utils";
+import { clsx } from "clsx";
 
-type ButtonProps = ComponentProps<"button"> & {
-  variant?: "primary" | "secondary" | "ghost";
-};
+export type ButtonVariant =
+  | "primary"
+  | "secondary"
+  | "outline"
+  | "ghost"
+  | "icon";
 
-const variants = {
-  primary:
-    "bg-[image:var(--gradient-button)] text-white shadow-[0_0_25px_#2454ff33] hover:brightness-110",
+export type ButtonSize = "sm" | "md" | "lg";
 
-  secondary:
-    "border border-border bg-surface text-foreground hover:border-primary",
+export function buttonClassName(
+  variant: ButtonVariant = "primary",
+  size: ButtonSize = "md",
+  className?: string,
+) {
+  return clsx("ui-button", `ui-button--${variant}`, `ui-button--${size}`, className);
+}
 
-  ghost:
-    "bg-transparent text-muted hover:text-foreground",
-};
+interface ButtonProps extends ComponentProps<"button"> {
+  variant?: ButtonVariant;
+  size?: ButtonSize;
+}
 
 export function Button({
   children,
   className,
   variant = "primary",
+  size = "md",
   type = "button",
   ...props
 }: ButtonProps) {
   return (
     <button
       type={type}
-      className={cn(
-        "inline-flex items-center justify-center gap-2",
-        "rounded-[10px] px-6 py-3",
-        "text-sm font-medium",
-        "transition-all duration-300",
-        "hover:-translate-y-0.5",
-        "active:scale-95",
-        "disabled:pointer-events-none disabled:opacity-50",
-        variants[variant],
-        className
-      )}
+      className={buttonClassName(variant, size, className)}
       {...props}
     >
       {children}

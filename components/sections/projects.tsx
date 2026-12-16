@@ -1,5 +1,5 @@
-import { SectionPlaceholder } from "@/components/ui/section-placeholder";  
-  
-export default function Section() {  
-  return <SectionPlaceholder id="projects" />;  
-} 
+import { FeaturedProjects } from "@/components/projects/featured-projects";
+
+export default function ProjectsSection() {
+  return <FeaturedProjects />;
+}
