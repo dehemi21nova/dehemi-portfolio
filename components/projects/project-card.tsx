@@ -1,5 +1,3 @@
-"use client";
-
 import { CalendarDays, Globe } from "lucide-react";
 import { FaGithub } from "react-icons/fa";
 import type { Project } from "@/data/projects";

@@ -14,36 +14,30 @@ export interface Project {
 // Move blocks up or down to change the display order. Delete a block to remove it.
 // The homepage shows the first 3 with featured: true. Omit liveUrl if undeployed.
 export const projects: Project[] = [
-
-
-
-
-
-
   {
-    id: "bubly",
-    title: "11111BUBLY",
-    githubUrl: "https://github.com/dehemi21nova/child-bubbly-secound-year-project",
-    liveUrl: "https://child-bubbly.onrender.com",
-    category: "AI",
-    description: "A nursery management system and learning management system (LMS).1111111111111111111111111111600 × 900 px",
-    image: "/images/projects/bubly-mockup.png",
+    id: "interactive-3d-badge",
+    title: "Interactive 3D Badge",
+    githubUrl: "https://github.com/dehemi21nova/interactive-3D-badge-dehemi",
+    liveUrl: "https://dehemi-badge.onrender.com/",
+    category: "Web Application",
+    description: "An interactive 3D digital identity badge featuring realistic lanyard physics, smooth card flipping, social links, and LinkedIn QR code integration. Built with React, TypeScript, Three.js, and Rapier.",
+    image: "/images/projects/Interactive 3D badge portfolio cover.png",
     featured: true,
   },
 
   {
-    id: "bubly",
-    title: "BUBLY",
-    githubUrl: "https://github.com/dehemi21nova/child-bubbly-secound-year-project",
-    liveUrl: "https://child-bubbly.onrender.com",
+    id: "novaforge",
+    title: "novaForge",
+    githubUrl: "https://github.com/dehemi21nova/novaForge-BCS-competition",
+    liveUrl: "https://novaforge-40t5.onrender.com/",
     category: "Learning Management System",
-    description: "A nursery management system and learning management system (LMS).111111111111111111111111111",
-    image: "/images/projects/bubly-mockup.png",
+    description: "A futuristic smart mobility prototype developed for the BCS UI/UX Competition, featuring an immersive interface, interactive route visualization, and a simulated journey experience.",
+    image: "/images/projects/novaForge smart mobility case study.png",
     featured: true,
   },
 
   {
-    id: "bubly",
+    id: "bubly-90",
     title: "B90UBLY",
     githubUrl: "https://github.com/dehemi21nova/child-bubbly-secound-year-project",
     liveUrl: "https://child-bubbly.onrender.com",
@@ -54,7 +48,7 @@ export const projects: Project[] = [
   },
 
   {
-    id: "bubly",
+    id: "bubly-78",
     title: "BUB78LY",
     githubUrl: "https://github.com/dehemi21nova/child-bubbly-secound-year-project",
     liveUrl: "https://child-bubbly.onrender.com",

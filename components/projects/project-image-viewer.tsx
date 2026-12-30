@@ -27,7 +27,7 @@ export function ProjectImageViewer({
           src={imageSrc}
           alt={alt}
           fill
-          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 900px"
+          sizes="(min-width: 1440px) 450px, (min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
           className="object-contain"
           onError={() => setFailedSrc(imageSrc)}
         />

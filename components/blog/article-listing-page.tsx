@@ -4,7 +4,6 @@ import { BlogArticleGrid } from "@/components/blog/blog-article-grid";
 import { blogArticles } from "@/data/blog";
 
 export function ArticleListingPage() {
-  const articles = blogArticles;
 
   return (
     <div className="site-page">
@@ -38,7 +37,7 @@ export function ArticleListingPage() {
           </p>
         </header>
 
-        <BlogArticleGrid articles={articles} />
+        <BlogArticleGrid articles={blogArticles} />
       </main>
     </div>
   );
