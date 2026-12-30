@@ -18,11 +18,11 @@ Check the CI run on the pull request. Do not deploy until the production build s
 
 ## 2. Supply missing public assets
 
-The repository did not contain a tracked `public/` directory during the readiness review. The following active source references require real, approved files before launch:
+The supplied profile portrait is now included in the review branch. The other active source references still need real, approved files before launch:
 
 | Expected location | Purpose |
 | --- | --- |
-| `public/images/profile.jpeg` | Profile portrait |
+| `public/images/profile.jpeg` | Profile portrait — supplied |
 | `public/images/neon-cyber-woman.webp` | Hero artwork |
 | `public/images/projects/bubly-mockup.png` | Project card artwork |
 | `public/documents/cv.pdf` | CV download |
@@ -51,7 +51,8 @@ Use the repository's build command (`npm run build`) and configure its server en
 ## Launch checklist
 
 - [ ] CI passes; review the pull request before merging.
-- [ ] Upload approved portraits, project images and public CV.
+- [x] Add the supplied profile portrait.
+- [ ] Upload approved hero artwork, project images and public CV.
 - [ ] Review profile, education, project, article and contact information for accuracy and consent.
 - [ ] Verify navigation, responsive layout, image loading and CV download.
 - [ ] Add contact form abuse protection and configure server credentials only in provider settings.
