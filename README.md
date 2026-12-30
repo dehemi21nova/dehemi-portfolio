@@ -43,6 +43,6 @@ GitHub Actions validates dependency installation, linting and the production bui
 
 ## Environment and deployment
 
-Keep any service credentials in local environment files or the hosting provider's secret settings. Never commit API keys or passwords. Review the API handlers for their configuration requirements before enabling integrations.
+Copy `.env.example` to `.env.local` if you need to configure the contact form. Keep actual service credentials in local environment files or the hosting provider's secret settings. Never commit API keys or passwords.
 
-A deployment should use the production build and the environment configuration required by the enabled features.
+See [DEPLOYMENT.md](DEPLOYMENT.md) for the required public assets, environment setup, contact-form safeguards and launch checklist.
