@@ -3,19 +3,14 @@
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import { useState } from "react";
-import {
-  getProjectCategories,
-  projects,
-  sortProjectsNewestFirst,
-} from "@/data/projects";
+import { getProjectCategories, projects } from "@/data/projects";
 import { ProjectFilters } from "@/components/projects/project-filters";
 import { ProjectGrid } from "@/components/projects/project-grid";
 
 export function ProjectListingPage() {
   const [selectedCategory, setSelectedCategory] = useState("all");
   const categories = getProjectCategories();
-  const sortedProjects = sortProjectsNewestFirst(projects);
-  const filteredProjects = sortedProjects.filter(
+  const filteredProjects = projects.filter(
     (project) =>
       selectedCategory === "all" || project.category === selectedCategory,
   );

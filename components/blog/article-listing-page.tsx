@@ -1,10 +1,10 @@
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import { BlogArticleGrid } from "@/components/blog/blog-article-grid";
-import { sortArticlesNewestFirst, blogArticles } from "@/data/blog";
+import { blogArticles } from "@/data/blog";
 
 export function ArticleListingPage() {
-  const articles = sortArticlesNewestFirst(blogArticles);
+  const articles = blogArticles;
 
   return (
     <div className="site-page">

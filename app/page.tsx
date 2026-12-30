@@ -28,9 +28,9 @@ export default function Home() {
 
         <VolunteeringSection />
 
-        <SkillsSection />
-
         <ProjectsSection />
+
+        <SkillsSection />
 
         <BlogSection />
 

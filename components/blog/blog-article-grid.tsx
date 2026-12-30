@@ -16,8 +16,8 @@ export function BlogArticleGrid({ articles }: BlogArticleGridProps) {
 
   return (
     <div className="grid items-stretch gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
-      {articles.map((article, index) => (
-        <BlogArticleCard key={article.id} article={article} index={index} />
+      {articles.map((article) => (
+        <BlogArticleCard key={article.articleUrl || article.title} article={article} />
       ))}
     </div>
   );

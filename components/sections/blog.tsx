@@ -2,11 +2,11 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { BlogArticleGrid } from "@/components/blog/blog-article-grid";
 import { SectionTitle } from "@/components/ui/section-title";
-import { getLatestArticles } from "@/data/blog";
+import { getFeaturedArticles } from "@/data/blog";
 import { buttonClassName } from "@/components/ui/button";
 
 export default function BlogSection() {
-  const latestArticles = getLatestArticles();
+  const featuredArticles = getFeaturedArticles();
 
   return (
     <section
@@ -24,7 +24,7 @@ export default function BlogSection() {
           />
         </header>
 
-        <BlogArticleGrid articles={latestArticles} />
+        <BlogArticleGrid articles={featuredArticles} />
 
         <div className="mt-8 flex justify-center">
           <Link

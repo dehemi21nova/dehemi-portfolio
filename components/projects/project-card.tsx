@@ -1,6 +1,7 @@
 "use client";
 
-import { CalendarDays, Info } from "lucide-react";
+import { CalendarDays, Globe } from "lucide-react";
+import { FaGithub } from "react-icons/fa";
 import type { Project } from "@/data/projects";
 import { ProjectImageViewer } from "@/components/projects/project-image-viewer";
 import { Card } from "@/components/ui/card";
@@ -8,13 +9,14 @@ import { buttonClassName } from "@/components/ui/button";
 
 interface ProjectCardProps {
   project: Project;
-  onViewDetails: (project: Project) => void;
 }
 
-export function ProjectCard({
-  project,
-  onViewDetails,
-}: ProjectCardProps) {
+export function ProjectCard({ project }: ProjectCardProps) {
+  const links = [
+    { href: project.githubUrl, label: "View GitHub Repository", Icon: FaGithub },
+    { href: project.liveUrl, label: "View Live Website", Icon: Globe },
+  ];
+
   return (
     <Card as="article" variant="interactive" className="group flex h-full flex-col overflow-hidden p-0">
       <div className="relative p-3 pb-0">
@@ -44,14 +46,34 @@ export function ProjectCard({
           {project.description}
         </p>
 
-        <button
-          type="button"
-          onClick={() => onViewDetails(project)}
-          className={buttonClassName("outline", "sm", "mt-5 w-fit")}
-        >
-          <Info size={17} aria-hidden="true" />
-          View Details
-        </button>
+        <div className="mt-5 flex items-center gap-3">
+          {links.map(({ href, label, Icon }) =>
+            href ? (
+              <a
+                key={label}
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                title={label}
+                aria-label={label}
+                className={buttonClassName("icon")}
+              >
+                <Icon size={20} aria-hidden="true" />
+              </a>
+            ) : (
+              <button
+                key={label}
+                type="button"
+                disabled
+                aria-label={label + " (unavailable)"}
+                title={label + " (unavailable)"}
+                className={buttonClassName("icon", "md", "pointer-events-none opacity-40")}
+              >
+                <Icon size={20} aria-hidden="true" />
+              </button>
+            ),
+          )}
+        </div>
       </div>
     </Card>
   );

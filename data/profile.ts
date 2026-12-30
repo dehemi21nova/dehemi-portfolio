@@ -31,8 +31,8 @@ export const profile = {
 export const navigation = [
   { label: "Home", href: "#home" },
   { label: "About", href: "#about" },
-  { label: "Skills", href: "#skills" },
   { label: "Portfolio", href: "#projects" },
+  { label: "Skills", href: "#skills" },
   { label: "Blogs", href: "#blog" },
   { label: "Contact", href: "#contact" },
 ];

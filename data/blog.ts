@@ -1,27 +1,39 @@
 export interface BlogArticle {
-  id: string;
   title: string;
-  description: string;
-  category: string;
-  image: string;
-  publishedDate: string;
   articleUrl: string;
+  description?: string;
+  category?: string;
+  image?: string;
+  publishedDate?: string;
+  featured?: boolean;
 }
 
-// Add published articles here and use each article's exact LinkedIn post URL.
-export const blogArticles: BlogArticle[] = [];
+// Copy this block. Paste the published LinkedIn link in articleUrl to replace Preview.
+// Move blocks to reorder cards. Set featured to false to show only on /articles.
+export const blogArticles: BlogArticle[] = [
 
-export function sortArticlesNewestFirst(articles: readonly BlogArticle[]) {
-  return [...articles].sort((left, right) => {
-    const leftDate = Date.parse(left.publishedDate);
-    const rightDate = Date.parse(right.publishedDate);
-    const safeLeftDate = Number.isNaN(leftDate) ? 0 : leftDate;
-    const safeRightDate = Number.isNaN(rightDate) ? 0 : rightDate;
+  {
+    title: "eds1Building a Responsive Portfolio with Next.js",
+    articleUrl: "",
+    description: "How CSS Grid turns a single column of project cards on mobile into a three-column gallery on desktop.",
+    category: "Web Development",
+    // image: "/images/articles/my-article.webp",
+    // publishedDate: "2026-12-01",
+    featured: true,
+  },
 
-    return safeRightDate - safeLeftDate;
-  });
-}
+  {
+    title: "Building a Responsive Portfolio with Next.js",
+    articleUrl: "",
+    description: "How CSS Grid turns a single column of project cards on mobile into a three-column gallery on desktop.",
+    category: "Web Development",
+    // image: "/images/articles/my-article.webp",
+    // publishedDate: "2026-12-01",
+    featured: true,
+  },
 
-export function getLatestArticles(limit = 3) {
-  return sortArticlesNewestFirst(blogArticles).slice(0, limit);
+];
+
+export function getFeaturedArticles() {
+  return blogArticles.filter((article) => article.featured !== false).slice(0, 3);
 }
