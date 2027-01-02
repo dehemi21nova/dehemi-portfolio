@@ -84,7 +84,7 @@ export default function SkillsSection() {
           })}
         </div>
 
-        {selectedCategory === "all" ? (
+        {selectedCategory === "all" && !reduceMotion ? (
           <div
             role="region"
             aria-label="All technologies"
@@ -95,13 +95,13 @@ export default function SkillsSection() {
               initial={{ opacity: 0 }}
               animate={{
                 opacity: 1,
-                x: reduceMotion ? "0%" : ["0%", "-50%"],
+                x: ["0%", "-50%"],
               }}
               transition={{
-                opacity: { duration: reduceMotion ? 0 : motionTiming.quick },
+                opacity: { duration: motionTiming.quick },
                 x: {
-                  duration: reduceMotion ? 0 : motionTiming.marquee,
-                  repeat: reduceMotion ? 0 : Infinity,
+                  duration: motionTiming.marquee,
+                  repeat: Infinity,
                   ease: "linear",
                 },
               }}
@@ -125,27 +125,25 @@ export default function SkillsSection() {
         ) : (
           <div aria-live="polite">
             <h3 className="mb-5 text-xl font-semibold text-foreground sm:mb-6 sm:text-2xl">
-              {selectedSkills?.name}
+              {selectedSkills?.name ?? "All technologies"}
             </h3>
-            {selectedSkills && (
-              <motion.div
-                key={selectedSkills.id}
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{
-                  duration: reduceMotion ? 0 : motionTiming.quick,
-                  ease: "easeOut",
-                }}
-                className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-5"
-              >
-                {selectedSkills.technologies.map((technology) => (
-                  <TechnologyLogo
-                    key={technology.name}
-                    technology={technology}
-                  />
-                ))}
-              </motion.div>
-            )}
+            <motion.div
+              key={selectedCategory}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{
+                duration: reduceMotion ? 0 : motionTiming.quick,
+                ease: "easeOut",
+              }}
+              className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-5"
+            >
+              {(selectedSkills?.technologies ?? allTechnologies).map((technology) => (
+                <TechnologyLogo
+                  key={technology.name}
+                  technology={technology}
+                />
+              ))}
+            </motion.div>
           </div>
         )}
       </div>
